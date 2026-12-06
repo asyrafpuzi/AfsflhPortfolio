@@ -1,22 +1,15 @@
 # ArtaSuflet admin editor setup
 
-The website now supports a real online editor. It uses Supabase Auth for the admin sign-in, Postgres for editable portfolio content, and Supabase Storage for replacement images.
+The website now supports a real online editor. It uses a server-side Supabase Edge Function for the passcode gate, Postgres for editable portfolio content, and Supabase Storage for replacement images.
 
 ## One-time setup
 
 1. Create a Supabase project.
-2. In **Authentication → Users**, create the admin email and password for the editor.
-3. Open **SQL Editor**, paste all of `supabase-schema.sql`, and run it.
-4. Add your admin user to the allowlist by running this query with your real email:
+2. Open **SQL Editor**, paste `supabase-schema-v2.sql`, and run it.
+3. Deploy the `portfolio-admin` Edge Function from `supabase/functions/portfolio-admin/index.ts`.
+4. In **Edge Functions → Secrets**, create `PORTFOLIO_ADMIN_PASSCODE` with your private admin passcode.
+5. Deploy the complete folder, including `supabase-config.js` and `admin-editor.js`.
 
-   ```sql
-   insert into public.portfolio_admins (user_id)
-   select id from auth.users where email = 'your-admin-email@example.com';
-   ```
+The footer credit opens the admin sign-in. Enter the passcode, then click visible text to edit it, click an image to upload a replacement, and use the Services/Projects manager to add, edit, delete, and replace images. **SAVE ONLINE** publishes changes for every visitor and device.
 
-5. Copy the project URL and the browser-safe **publishable key** into `supabase-config.js`.
-6. Deploy the complete folder, including `supabase-config.js` and `supabase-editor.js`.
-
-The footer credit opens the admin sign-in. After authentication, click visible text to edit it, click an image to upload a replacement, click a project tile to edit its title and description, and click a social/navigation link to change its URL. **SAVE ONLINE** publishes changes for every visitor and device.
-
-Do not put a Supabase service-role key in this website. The publishable key is safe for browser use because the database and storage policies protect the content.
+The passcode is verified server-side. Do not move it into browser JavaScript or put Supabase service credentials in this website.
