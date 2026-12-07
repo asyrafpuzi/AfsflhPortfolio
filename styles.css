@@ -182,6 +182,11 @@ html,body{max-width:100%;overflow-x:hidden!important}
   .site-header .mobile-nav.open{max-height:260px!important}
 }
 
+/* Hold built-in HTML until the live portfolio data has replaced it. */
+html.portfolio-loading{background:var(--teal,#096A61)}
+html.portfolio-loading body>*{visibility:hidden!important}
+html.portfolio-loading::before{content:'Loading latest portfolio…';position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#096A61;color:#FDD746;font:700 18px Arial,sans-serif;letter-spacing:.04em}
+
 /* Final compact layout pass for small phones. */
 @media(max-width:540px){
   .shell{width:calc(100% - 28px)}

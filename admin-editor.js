@@ -2,6 +2,7 @@ const editorConfig = window.ARTASUFLET_SUPABASE || {};
 const EDITOR_API = editorConfig.functionUrl;
 
 if (EDITOR_API) {
+  const finishPortfolioLoading = () => document.documentElement.classList.remove('portfolio-loading');
   const tokenKey = 'artasuflet-admin-token';
   const state = {
     active: false,
@@ -202,5 +203,11 @@ if (EDITOR_API) {
   $('#remote-editor-exit')?.addEventListener('click', () => setMode(false));
   $('#remote-editor-signout')?.addEventListener('click', async () => { try { await api('logout', { method: 'POST', auth: true }); } finally { sessionStorage.removeItem(tokenKey); setMode(false); } });
 
-  api('public').then(applyPortfolio).catch((error) => console.warn('Portfolio defaults are active:', error.message));
+  api('public').then((portfolio) => {
+    applyPortfolio(portfolio);
+    finishPortfolioLoading();
+  }).catch((error) => {
+    console.warn('Portfolio defaults are active:', error.message);
+    finishPortfolioLoading();
+  });
 }
