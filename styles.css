@@ -169,6 +169,19 @@ html,body{max-width:100%;overflow-x:hidden!important}
   .project-collage,.experience-grid,.services-grid{width:100%!important;max-width:100%!important}
 }
 
+/* Mobile header: keep the logo, menu, and social links inside the viewport. */
+@media(max-width:760px){
+  .site-header{width:100%!important;max-width:100%!important;right:auto!important;overflow:visible!important}
+  .site-header .header-inner{width:100%!important;max-width:none!important;height:auto!important;min-height:68px!important;margin:0!important;padding:10px 14px 8px!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;box-sizing:border-box!important}
+  .site-header .logo{min-width:0!important;max-width:calc(100% - 50px)!important;flex:1 1 auto!important;overflow:hidden!important;white-space:nowrap!important}
+  .site-header .logo>span:last-child{overflow:hidden;text-overflow:ellipsis}
+  .site-header .menu-toggle{display:block!important;flex:0 0 auto!important;margin-left:auto!important}
+  .site-header .header-inner>.socials{display:flex!important;order:3!important;flex:0 0 100%!important;width:100%!important;max-width:100%!important;justify-content:center!important;gap:16px!important;padding:5px 0 2px!important;box-sizing:border-box!important}
+  .site-header .header-inner>.socials a{flex:0 0 25px!important}
+  .site-header .mobile-nav{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:0!important;overflow:hidden!important}
+  .site-header .mobile-nav.open{max-height:260px!important}
+}
+
 /* Final compact layout pass for small phones. */
 @media(max-width:540px){
   .shell{width:calc(100% - 28px)}
