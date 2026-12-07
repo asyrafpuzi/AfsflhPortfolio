@@ -114,6 +114,42 @@ body.editor-active .editor-image-uploading{opacity:.55;cursor:wait}
 .manager-item strong,.manager-item small{display:block}.manager-item small{margin-top:5px;color:var(--muted);line-height:1.4}.manager-item button,.manager-cancel{border:0;border-radius:8px;padding:8px 10px;background:var(--line);color:var(--ink);font-size:11px;font-weight:800;cursor:pointer}.manager-item .manager-delete{margin-left:6px;color:#a62d2d}.manager-add{border:0;cursor:pointer;margin-top:22px}.manager-empty{color:var(--muted);padding:16px 0}.editor-manager-card form{display:grid;gap:12px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}.editor-manager-card label{display:grid;gap:6px;font-weight:700}.editor-manager-card input,.editor-manager-card textarea,.editor-manager-card select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}.manager-form-actions{display:flex;gap:10px;align-items:center}.manager-form-actions .contact-button{border:0;cursor:pointer}.manager-current-image img{width:120px;height:90px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 @media(max-width:760px){.editor-manager-card{padding:30px 22px}.editor-manager-card h2{font-size:40px}.manager-item{align-items:flex-start;flex-direction:column}.manager-form-actions>*{flex:1}}
 
+/* Final mobile layout override: keep the hero vertical and prevent late desktop rules from winning. */
+@media(max-width:760px){
+  .hero{min-height:980px}
+  .hero-layout{min-height:980px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding-top:108px}
+  .hero-name{order:1;padding:0;text-align:center;max-width:none}
+  .hero h1{font-size:clamp(62px,15vw,94px);line-height:.86}
+  .hero-figure{order:2;align-self:center;margin:48px 0 0;position:relative;top:auto}
+  .figure-arch{width:min(315px,62vw);height:min(430px,84vw);margin:0 auto;top:auto;transform:none}
+  .profile-image{top:3%;left:7%;width:86%;height:97%}
+  .hero-stats{order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;padding:0;margin:24px 0 0;align-self:stretch;justify-self:auto;text-align:center}
+  .hero-stats div{margin:0;min-width:0}
+  .hero-stats p{font-size:clamp(11px,2.6vw,16px);line-height:1.2;margin:0 0 8px;white-space:normal}
+  .hero-stats strong{font-size:clamp(42px,9vw,62px)}
+  .hero-stats sup{font-size:.45em}
+  .skills-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .skill-card{height:220px;min-width:0;padding:28px 14px;border-radius:24px}
+  .skill-card h3{font-size:15px;text-align:center;white-space:normal}
+  .skill-card strong{font-size:24px;text-align:center}
+  .project-heading,.service-heading{display:block}
+  .project-heading h2,.center-title,.service-heading h2{font-size:clamp(42px,11vw,58px)}
+  .project-heading p{margin:24px 0 0;max-width:100%;font-size:15px;line-height:1.55}
+  .pill-button{display:flex;width:min(100%,300px);margin-top:28px;justify-content:space-between;align-items:center}
+  .project-collage{display:flex;flex-direction:column;gap:20px}
+  .project-tile,.tile-wide,.tile-tall,.tile-small,.tile-event{width:100%;grid-column:auto}
+  .tile-art,.tile-wide .tile-art{min-height:320px;border-radius:22px}
+  .project-tile .tile-caption{left:14px;right:14px;bottom:14px;gap:7px}
+  .project-tile .tile-caption b,.project-tile .tile-caption span{padding:8px 12px}
+  .project-tile .tile-caption b{font-size:18px}
+  .project-tile .tile-caption span{font-size:11px}
+  .experience-grid,.services-grid{grid-template-columns:1fr}
+  .service-card{min-height:340px}
+  .footer-bottom{display:flex;flex-direction:column;gap:24px;text-align:center}
+  .footer-bottom nav{justify-content:center;flex-wrap:wrap;gap:16px}
+  .footer-bottom .socials{justify-content:center}
+}
+
 /* Final compact layout pass for small phones. */
 @media(max-width:540px){
   .shell{width:calc(100% - 28px)}
