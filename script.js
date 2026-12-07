@@ -22,14 +22,18 @@ document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe
 
 const modal = document.querySelector('#project-modal');
 const closeModal = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; };
-document.querySelectorAll('.project-tile').forEach((tile) => tile.addEventListener('click', () => {
-  if (document.body.classList.contains('editor-active')) return;
-  document.querySelector('#modal-title').textContent = tile.dataset.title;
-  document.querySelector('#modal-copy').textContent = tile.dataset.copy;
+const openProject = (tile) => {
+  if (!tile || document.body.classList.contains('editor-active')) return;
+  document.querySelector('#modal-title').textContent = tile.dataset.title || 'Project';
+  document.querySelector('#modal-copy').textContent = tile.dataset.copy || 'Details coming soon.';
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-}));
+};
+document.querySelector('.project-collage')?.addEventListener('click', (event) => {
+  const tile = event.target.closest('.project-tile');
+  if (tile) openProject(tile);
+});
 modal?.querySelectorAll('[data-close]').forEach((element) => element.addEventListener('click', closeModal));
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeModal(); });
 
