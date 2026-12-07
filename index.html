@@ -5,12 +5,84 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="ArtaSuflet — Muhammad Afif bin Saifullah, Malaysian Seni Khat calligrapher." />
+  <meta name="theme-color" content="#096A61" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="pwa-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="pwa-icon.svg" />
   <title>ArtaSuflet — Jawi Calligrapher</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Staatliches&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <script>
+    (function () {
+      var refreshKey = 'portfolio-cache-refresh-2026-12-07';
+      if (window.localStorage.getItem(refreshKey)) return;
+
+      window.localStorage.setItem(refreshKey, 'done');
+
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+        navigator.serviceWorker.getRegistrations().then(function (registrations) {
+          registrations.forEach(function (registration) {
+            registration.unregister();
+          });
+        });
+      }
+
+      if (window.caches && window.caches.keys) {
+        window.caches.keys().then(function (keys) {
+          keys.forEach(function (key) {
+            window.caches.delete(key);
+          });
+        });
+      }
+
+      window.setTimeout(function () {
+        window.location.reload();
+      }, 500);
+    }());
+  </script>
+  <script>
+    (function () {
+      var nativeFetch = window.fetch;
+      if (!nativeFetch) return;
+
+      window.fetch = function (resource, options) {
+        var requestUrl = typeof resource === 'string'
+          ? resource
+          : resource && resource.url;
+
+        try {
+          var parsedUrl = new URL(requestUrl, window.location.href);
+          var isLocalHost = parsedUrl.hostname === 'localhost'
+            || parsedUrl.hostname === '127.0.0.1'
+            || parsedUrl.hostname === '0.0.0.0';
+
+          if (isLocalHost) {
+            parsedUrl.protocol = window.location.protocol;
+            parsedUrl.host = window.location.host;
+
+            if (typeof resource === 'string') {
+              resource = parsedUrl.href;
+            } else {
+              resource = new Request(parsedUrl.href, resource);
+            }
+          }
+        } catch (error) {
+          // Keep the original request when its URL cannot be parsed.
+        }
+
+        return nativeFetch.call(window, resource, options);
+      };
+    }());
+  </script>
 </head>
 
 <body>
@@ -275,6 +347,14 @@
   <script src="script.js"></script>
   <script src="supabase-config.js"></script>
   <script src="admin-editor.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .catch(function (error) { console.warn('PWA registration failed:', error); });
+      });
+    }
+  </script>
 </body>
 
 </html>

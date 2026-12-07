@@ -113,3 +113,50 @@ body.editor-active .editor-image-uploading{opacity:.55;cursor:wait}
 .manager-item{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
 .manager-item strong,.manager-item small{display:block}.manager-item small{margin-top:5px;color:var(--muted);line-height:1.4}.manager-item button,.manager-cancel{border:0;border-radius:8px;padding:8px 10px;background:var(--line);color:var(--ink);font-size:11px;font-weight:800;cursor:pointer}.manager-item .manager-delete{margin-left:6px;color:#a62d2d}.manager-add{border:0;cursor:pointer;margin-top:22px}.manager-empty{color:var(--muted);padding:16px 0}.editor-manager-card form{display:grid;gap:12px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}.editor-manager-card label{display:grid;gap:6px;font-weight:700}.editor-manager-card input,.editor-manager-card textarea,.editor-manager-card select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}.manager-form-actions{display:flex;gap:10px;align-items:center}.manager-form-actions .contact-button{border:0;cursor:pointer}.manager-current-image img{width:120px;height:90px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 @media(max-width:760px){.editor-manager-card{padding:30px 22px}.editor-manager-card h2{font-size:40px}.manager-item{align-items:flex-start;flex-direction:column}.manager-form-actions>*{flex:1}}
+
+/* Final compact layout pass for small phones. */
+@media(max-width:540px){
+  .shell{width:calc(100% - 28px)}
+  .header-inner{height:68px}
+  .logo{gap:10px;font-size:19px}
+  .logo-box{width:30px;height:30px;border-width:3px;font-size:20px}
+  .hero,.hero-layout{min-height:800px}
+  .hero-layout{padding-top:86px}
+  .hero h1{font-size:clamp(58px,18vw,76px);line-height:.86}
+  .small-label{font-size:17px;margin-bottom:18px}
+  .yellow-scribble{width:230px;height:28px;margin:25px auto 15px;transform:scale(.8)}
+  .role{font-size:16px;letter-spacing:.04em}
+  .hero-figure{margin-top:28px}
+  .figure-arch{width:235px;height:325px;top:-30px;transform:translateY(-65px)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;padding:0;margin-top:-28px;text-align:center}
+  .hero-stats div{margin:0}
+  .hero-stats p{font-size:11px;line-height:1.2;margin-bottom:8px}
+  .hero-stats strong{font-size:36px}
+  .hero-stats sup{font-size:16px}
+  .skills{padding:54px 0 62px}
+  .skills-row{gap:11px}
+  .skill-card{height:178px;padding:20px 12px;border-radius:20px}
+  .skill-icon{width:42px;height:42px;margin-bottom:11px;font-size:35px}
+  .skill-card h3{font-size:13px;margin-bottom:8px;text-align:center}
+  .skill-card strong{font-size:19px}
+  .project-heading h2,.center-title,.service-heading h2{font-size:42px}
+  .project-heading p{margin-bottom:30px;font-size:14px}
+  .tile-art,.tile-wide .tile-art{min-height:260px;border-radius:20px}
+  .project-tile .tile-caption{left:14px;right:14px;bottom:14px;gap:6px}
+  .project-tile .tile-caption b,.project-tile .tile-caption span{padding:8px 11px;border-radius:6px}
+  .project-tile .tile-caption b{font-size:17px}
+  .project-tile .tile-caption span{font-size:11px}
+  .experience-column article{grid-template-columns:68px 1fr;gap:10px}
+  .experience-column time{font-size:15px}
+  .experience-column h3{font-size:18px}
+  .experience-column p{font-size:13px;line-height:1.5}
+  .service-card{min-height:300px;padding:28px 22px;border-radius:24px}
+  .service-card h3{font-size:28px}
+  .service-card p{font-size:14px;line-height:1.55}
+  .contact-circle{width:calc(100vw - 28px);height:calc(100vw - 28px)}
+  .contact-circle h2{font-size:31px}
+  .contact-art{width:calc(100vw - 56px);height:280px;margin-left:28px}
+  .contact-note{font-size:23px;bottom:35px;right:25px}
+  .footer-bottom nav{gap:12px;font-size:11px}
+  .modal-box{padding:34px 20px;border-radius:20px}
+}
